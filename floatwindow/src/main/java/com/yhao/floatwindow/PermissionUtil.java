@@ -23,7 +23,8 @@ class PermissionUtil {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             return Settings.canDrawOverlays(context);
         } else {
-            return hasPermissionBelowMarshmallow(context);
+            // 在Android 6.0之前的版本，只要在AndroidManifest.xml中声明了SYSTEM_ALERT_WINDOW权限，就会自动授予
+            return true;
         }
     }
 

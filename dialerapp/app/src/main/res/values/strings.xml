@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">DialerApp</string>
+    <string name="call_log">Call Log</string>
+    <string name="dial">Dial</string>
+    <string name="call">Call</string>
+    <string name="end_call">End Call</string>
+    <string name="success">Success</string>
+    <string name="failed">Failed</string>
+    <string name="no_call_log">No call log</string>
+</resources>
