@@ -55,38 +55,27 @@ class FloatPhone extends FloatView {
 
     @Override
     public void init() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N_MR1) {
-            req();
-        } else if (Miui.rom()) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N_MR1) {
+                req();
+            } else if (Miui.rom()) {
                 req();
             } else {
-                mLayoutParams.type = WindowManager.LayoutParams.TYPE_PHONE;
-                Miui.req(mContext, new PermissionListener() {
-                    @Override
-                    public void onSuccess() {
-                        mWindowManager.addView(mView, mLayoutParams);
-                        if (mPermissionListener != null) {
-                            mPermissionListener.onSuccess();
-                        }
-                    }
-
-                    @Override
-                    public void onFail() {
-                        if (mPermissionListener != null) {
-                            mPermissionListener.onFail();
-                        }
-                    }
-                });
+                try {
+                    mLayoutParams.type = WindowManager.LayoutParams.TYPE_TOAST;
+                    mWindowManager.addView(mView, mLayoutParams);
+                } catch (Exception e) {
+                    mWindowManager.removeView(mView);
+                    LogUtil.e("TYPE_TOAST 失败");
+                    req();
+                }
             }
         } else {
-            try {
-                mLayoutParams.type = WindowManager.LayoutParams.TYPE_TOAST;
-                mWindowManager.addView(mView, mLayoutParams);
-            } catch (Exception e) {
-                mWindowManager.removeView(mView);
-                LogUtil.e("TYPE_TOAST 失败");
-                req();
+            // 在Android 6.0之前的版本，直接使用TYPE_PHONE类型添加悬浮窗
+            mLayoutParams.type = WindowManager.LayoutParams.TYPE_PHONE;
+            mWindowManager.addView(mView, mLayoutParams);
+            if (mPermissionListener != null) {
+                mPermissionListener.onSuccess();
             }
         }
     }
